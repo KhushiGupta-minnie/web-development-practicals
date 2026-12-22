@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+      color: #222;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1, h2 { text-align: center; color: #1f3c88; }
+    form, .table-box {
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    label, legend { font-weight: bold; }
+    input[type="text"], input[type="email"], input[type="tel"],
+    input[type="date"], select {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 16px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    input:focus, select:focus { outline: 2px solid #1f3c88; }
+    fieldset {
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      margin: 0 0 16px;
+    }
+    fieldset label { font-weight: normal; margin-right: 16px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #1f3c88;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #162c66; }
+    #message { color: #1b7f3b; font-weight: bold; text-align: center; }
+    .table-box { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background: #1f3c88; color: #fff; }
+    tbody tr:nth-child(even) { background: #eef1f8; }
+  </style>
+</head>
+<body>
+
+  <h1>Student Registration Form</h1>
+
+  <form id="regForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name"
+           autocomplete="name" pattern=".*\S.*" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="name@example.com"
+           autocomplete="email" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number"
+           pattern="[6-9][0-9]{9}" maxlength="10"
+           title="Enter a 10-digit number starting with 6, 7, 8 or 9" required>
+
+    <label for="dob">Date of Birth</label>
+    <input type="date" id="dob" name="dob" required>
+
+    <fieldset>
+      <legend>Gender</legend>
+      <label><input type="radio" name="gender" value="male" required> Male</label>
+      <label><input type="radio" name="gender" value="female"> Female</label>
+      <label><input type="radio" name="gender" value="other"> Other</label>
+    </fieldset>
+
+    <label for="course">Course</label>
+    <select id="course" name="course" required>
+      <option value="">-- Select a course --</option>
+      <option>BCA</option>
+      <option>B.Tech</option>
+      <option>B.Sc</option>
+      <option>B.Com</option>
+      <option>BA</option>
+    </select>
+
+    <button type="submit">Submit</button>
+    <p id="message" role="status"></p>
+  </form>
+
+  <h2>Registered Students</h2>
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Roll Number</th>
+          <th scope="col">Course</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Aarav Sharma</td><td>101</td><td>BCA</td></tr>
+        <tr><td>Priya Verma</td><td>102</td><td>B.Tech</td></tr>
+        <tr><td>Rohan Gupta</td><td>103</td><td>B.Sc</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Date of birth cannot be in the future
+    const now = new Date();
+    const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+    document.getElementById("dob").max = local.toISOString().split("T")[0];
+
+    // Runs only after all fields pass validation (demo: no data is saved)
+    document.getElementById("regForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("message").textContent = "Form submitted successfully!";
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
